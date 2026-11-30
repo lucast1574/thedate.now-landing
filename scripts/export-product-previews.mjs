@@ -69,6 +69,26 @@ function renderPreview(t, canvas) {
         return `<g transform="${rotate}"><rect x="${e.x}" y="${e.y}" width="${e.width}" height="${e.height}" rx="14" fill="${t.accent}" opacity=".1"/>${renderToStaticMarkup(createElement(Icon, { name: "image" })).replace("<svg ", `<svg x="${centerX - 26}" y="${centerY - 42}" width="52" height="52" color="${t.accent}" `)}<text x="${centerX}" y="${centerY + 38}" font-size="20" text-anchor="middle" fill="${t.accent}">Tu fotografía</text></g>`;
       if (e.type === "icon")
         return `<g transform="${rotate}" opacity="${e.opacity ?? 1}">${renderToStaticMarkup(createElement(Icon, { name: e.icon }), { identifierPrefix: `${t.id}-${e.id}-` }).replace("<svg ", `<svg x="${e.x}" y="${e.y}" width="${e.width}" height="${e.height}" color="${e.color}" `)}</g>`;
+      if (e.binding === "countdown") {
+        const units = [
+          ["42", "DÍAS"],
+          ["14", "HORAS"],
+          ["30", "MIN"],
+          ["15", "SEG"],
+        ];
+        const col = e.width / 4;
+        const numSize = Math.min(e.fontSize, col * 0.56);
+        const lblSize = Math.max(12, numSize * 0.28);
+        return `<g transform="${rotate}">${units
+          .map(([val, lbl], idx) => {
+            const cx = e.x + col * idx + col / 2;
+            const sep = idx
+              ? `<line x1="${e.x + col * idx}" y1="${e.y + e.height * 0.2}" x2="${e.x + col * idx}" y2="${e.y + e.height * 0.8}" stroke="${e.color}" stroke-opacity="0.24" stroke-width="1"/>`
+              : "";
+            return `${sep}<text x="${cx}" y="${centerY - lblSize * 0.55}" font-family="Preview-${e.font},Georgia,serif" font-size="${numSize}" text-anchor="middle" dominant-baseline="middle" fill="${e.color}">${val}</text><text x="${cx}" y="${centerY + numSize * 0.52}" font-family="Preview-sans,Arial,sans-serif" font-size="${lblSize}" letter-spacing="${lblSize * 0.16}" text-anchor="middle" dominant-baseline="middle" fill="${e.color}" opacity="0.78">${lbl}</text>`;
+          })
+          .join("")}</g>`;
+      }
       if (e.type !== "text") return "";
       const letterWidth = e.bold
         ? 0.64
@@ -126,7 +146,11 @@ function renderPreview(t, canvas) {
   );
 }
 const entries = [];
-for (const t of invitationTemplates.filter((t) => t.mode === "flyer")) {
+const catalog =
+  typeof invitationTemplates === "function"
+    ? invitationTemplates()
+    : invitationTemplates;
+for (const t of catalog.filter((t) => t.mode === "flyer")) {
   const canvas = templateCanvas(t),
     svg = renderPreview(t, canvas);
   await writeFile(join(folder, t.id + ".svg"), svg);

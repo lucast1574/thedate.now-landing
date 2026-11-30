@@ -94,13 +94,19 @@ test("topic metadata and pages stay on their product host", async () => {
   }
 });
 
-test("all 48 catalogue previews exist as self contained SVG assets", () => {
+test("all 49 catalogue previews exist as self contained SVG assets", () => {
   const catalog = JSON.parse(
     readFileSync("src/features/marketing/template-preview-data.json", "utf8"),
   );
-  assert.equal(new Set(catalog.templates.map((t) => t.id)).size, 48);
-  for (const kind of ["wedding", "general"])
-    assert.equal(catalog.templates.filter((t) => t.kind === kind).length, 24);
+  assert.equal(new Set(catalog.templates.map((t) => t.id)).size, 49);
+  for (const [kind, count] of [
+    ["wedding", 25],
+    ["general", 24],
+  ])
+    assert.equal(
+      catalog.templates.filter((t) => t.kind === kind).length,
+      count,
+    );
   for (const item of catalog.templates) {
     assert.ok(existsSync(`public${item.image.split("?")[0]}`));
     const svg = readFileSync(`public${item.image.split("?")[0]}`, "utf8");
