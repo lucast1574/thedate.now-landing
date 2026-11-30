@@ -629,7 +629,7 @@
   "Álbum de nosotros": "álbum de nós",
   "La app": "O app",
   "{v0} para iPhone y Android": "{v0} para iPhone e Android",
-  "Revisa quién viene y qué regalos reservaron tus invitados.": "Veja quem vai e quais presentes seus convidados reservaram.",
+  "Revisa confirmaciones y regalos, y responde a tus invitados desde la app.": "Confira confirmações e presentes e responda aos seus convidados pelo app.",
   "Tu boda en el bolsillo": "Seu casamento no bolso",
   "Tu evento en el bolsillo": "Seu evento no bolso",
   "Con la app de Save the Date puedes revisar las confirmaciones de tu boda y gestionar tu lista de regalos desde el celular.": "No app Save the Date, você pode consultar as confirmações do seu casamento e gerenciar a lista de presentes pelo celular.",
@@ -638,10 +638,12 @@
   "Pantalla de confirmaciones de {v0}": "Tela de confirmações do {v0}",
   "Confirmaciones": "Confirmações",
   "Regalos": "Presentes",
+  "Mensajes": "Mensagens",
   "Descárgala en": "Baixe na",
   "Explora la app móvil": "Explore o app",
   "Pantalla de {v0} en {v1}": "Tela de {v0} no {v1}",
   "Revisa quién confirmó, quién está pendiente y las respuestas de tus invitados.": "Veja quem confirmou, quem ainda está pendente e as respostas dos convidados.",
   "Consulta los regalos de tu lista y cuáles ya reservaron tus invitados.": "Consulte sua lista de presentes e veja quais itens seus convidados já reservaram.",
+  "Lee y responde los mensajes de WhatsApp de tus invitados.": "Leia e responda às mensagens de WhatsApp dos seus convidados.",
   "Consulta tu perfil y ajusta tus preferencias desde la app.": "Consulte seu perfil e ajuste suas preferências no app."
 }

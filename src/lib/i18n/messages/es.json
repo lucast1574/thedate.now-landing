@@ -629,7 +629,7 @@
   "Álbum de nosotros": "Álbum de nosotros",
   "La app": "La app",
   "{v0} para iPhone y Android": "{v0} para iPhone y Android",
-  "Revisa quién viene y qué regalos reservaron tus invitados.": "Revisa quién viene y qué regalos reservaron tus invitados.",
+  "Revisa confirmaciones y regalos, y responde a tus invitados desde la app.": "Revisa confirmaciones y regalos, y responde a tus invitados desde la app.",
   "Tu boda en el bolsillo": "Tu boda en el bolsillo",
   "Tu evento en el bolsillo": "Tu evento en el bolsillo",
   "Con la app de Save the Date puedes revisar las confirmaciones de tu boda y gestionar tu lista de regalos desde el celular.": "Con la app de Save the Date puedes revisar las confirmaciones de tu boda y gestionar tu lista de regalos desde el celular.",
@@ -638,10 +638,12 @@
   "Pantalla de confirmaciones de {v0}": "Pantalla de confirmaciones de {v0}",
   "Confirmaciones": "Confirmaciones",
   "Regalos": "Regalos",
+  "Mensajes": "Mensajes",
   "Descárgala en": "Descárgala en",
   "Explora la app móvil": "Explora la app móvil",
   "Pantalla de {v0} en {v1}": "Pantalla de {v0} en {v1}",
   "Revisa quién confirmó, quién está pendiente y las respuestas de tus invitados.": "Revisa quién confirmó, quién está pendiente y las respuestas de tus invitados.",
   "Consulta los regalos de tu lista y cuáles ya reservaron tus invitados.": "Consulta los regalos de tu lista y cuáles ya reservaron tus invitados.",
+  "Lee y responde los mensajes de WhatsApp de tus invitados.": "Lee y responde los mensajes de WhatsApp de tus invitados.",
   "Consulta tu perfil y ajusta tus preferencias desde la app.": "Consulta tu perfil y ajusta tus preferencias desde la app."
 }

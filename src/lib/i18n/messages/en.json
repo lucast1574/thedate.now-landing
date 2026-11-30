@@ -629,7 +629,7 @@
   "Álbum de nosotros": "album of us",
   "La app": "The app",
   "{v0} para iPhone y Android": "{v0} for iPhone and Android",
-  "Revisa quién viene y qué regalos reservaron tus invitados.": "See who’s coming and which gifts your guests have reserved.",
+  "Revisa confirmaciones y regalos, y responde a tus invitados desde la app.": "Check RSVPs and gifts, and reply to guests from the app.",
   "Tu boda en el bolsillo": "Your wedding in your pocket",
   "Tu evento en el bolsillo": "Your event in your pocket",
   "Con la app de Save the Date puedes revisar las confirmaciones de tu boda y gestionar tu lista de regalos desde el celular.": "Use the Save the Date app to check your wedding RSVPs and manage your gift list from your phone.",
@@ -638,10 +638,12 @@
   "Pantalla de confirmaciones de {v0}": "{v0} RSVP screen",
   "Confirmaciones": "RSVPs",
   "Regalos": "Gifts",
+  "Mensajes": "Messages",
   "Descárgala en": "Download on",
   "Explora la app móvil": "Explore the mobile app",
   "Pantalla de {v0} en {v1}": "{v0} screen in {v1}",
   "Revisa quién confirmó, quién está pendiente y las respuestas de tus invitados.": "See who has confirmed, who’s still pending, and how guests responded.",
   "Consulta los regalos de tu lista y cuáles ya reservaron tus invitados.": "See your gift list and which items your guests have reserved.",
+  "Lee y responde los mensajes de WhatsApp de tus invitados.": "Read and reply to WhatsApp messages from your guests.",
   "Consulta tu perfil y ajusta tus preferencias desde la app.": "View your profile and adjust your preferences in the app."
 }

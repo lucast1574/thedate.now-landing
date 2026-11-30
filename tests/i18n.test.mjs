@@ -49,6 +49,29 @@ test("translated marketing copy, responsive copy and metadata render on the serv
   }
 });
 
+test("both mobile tours show a localized Messages option with a product screenshot", () => {
+  for (const [locale, label] of [
+    ["es", "Mensajes"],
+    ["en", "Messages"],
+    ["pt", "Mensagens"],
+  ]) {
+    const { default: MobileApp } = loadSource(
+      "src/features/marketing/mobile-app.tsx",
+      { mocks: { "next-intl": { useLocale: () => locale } } },
+    );
+    for (const wedding of [false, true]) {
+      const product = wedding ? "save-the-date" : "the-date";
+      const asset = `/previews/mobile/${product}-messages.webp`;
+      const markup = renderToStaticMarkup(
+        React.createElement(MobileApp, { wedding }),
+      );
+      assert.ok(markup.includes(`<span>${label}</span>`));
+      assert.ok(markup.includes(encodeURIComponent(asset)));
+      assert.ok(readFileSync(`public${asset}`).length > 0);
+    }
+  }
+});
+
 test("catalogs preserve brands, placeholders and complete every source message", () => {
   const es = JSON.parse(readFileSync("src/lib/i18n/messages/es.json", "utf8"));
   for (const locale of ["en", "pt"]) {

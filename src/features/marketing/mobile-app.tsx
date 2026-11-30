@@ -38,6 +38,12 @@ const screens = [
       "Consulta los regalos de tu lista y cuáles ya reservaron tus invitados.",
   },
   {
+    id: "messages",
+    label: "Mensajes",
+    icon: "messages",
+    description: "Lee y responde los mensajes de WhatsApp de tus invitados.",
+  },
+  {
     id: "account",
     label: "Tu cuenta",
     icon: "user",
@@ -68,7 +74,7 @@ export default function MobileApp({ wedding = false }: { wedding?: boolean }) {
             </h2>
             <p>
               {i18n(
-                "Revisa quién viene y qué regalos reservaron tus invitados.",
+                "Revisa confirmaciones y regalos, y responde a tus invitados desde la app.",
               )}
             </p>
           </div>

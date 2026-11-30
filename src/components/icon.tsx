@@ -42,6 +42,8 @@ const paths = {
   redo: "m15 3 6 6-6 6M21 9H10a6 6 0 0 0 0 12",
   table: "M4 5h16v10H4V5Zm2 10v6m12-6v6M4 9h16",
   mail: "M3 5h18v14H3V5Zm0 1 9 7 9-7",
+  messages:
+    "M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8 8 0 0 1-3.3-.7L4 20l1.7-5.2a8 8 0 0 1-.7-3.3A7.5 7.5 0 0 1 12.5 4h.5a7.5 7.5 0 0 1 7 7v.5Z",
   circle: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z",
 };
 export type IconName = keyof typeof paths;
