@@ -641,8 +641,8 @@
       "description": "Una foto a pantalla completa para abrir una noche especial",
       "accent": "#f4c965",
       "background": "#1e2435",
-      "image": "/previews/templates/general-flyer-cinematic.svg?v=c36093d18ff1",
-      "interior": "/previews/templates/general-flyer-cinematic-interior.svg?v=d9c75b09393a",
+      "image": "/previews/templates/general-flyer-cinematic.svg?v=8d093eab1f3c",
+      "interior": "/previews/templates/general-flyer-cinematic-interior.svg?v=ac490d2b1530",
       "interiorHeight": 1288,
       "width": 720,
       "height": 1280

@@ -93,7 +93,7 @@ export default function MobileApp({ wedding = false }: { wedding?: boolean }) {
               >
                 <Icon name={icon} />
                 <span>{i18n(label)}</span>
-                <Icon name="external" />
+                <Icon name="arrow" />
               </button>
             ))}
           </div>
@@ -121,21 +121,30 @@ export default function MobileApp({ wedding = false }: { wedding?: boolean }) {
         </div>
 
         <figure className="mobile-app-visual" id="mobile-app-preview">
-          <div className="mobile-app-phone">
-            {screens.map(({ id, label }, index) => (
-              <Image
-                key={id}
-                src={`/previews/mobile/${app.image}${index === 0 ? "" : `-${id}`}.webp`}
-                alt={i18n("Pantalla de {v0} en {v1}", {
-                  v0: i18n(label),
-                  v1: app.name,
-                })}
-                aria-hidden={active !== index}
-                width={600}
-                height={1301}
-                sizes="(max-width: 390px) 186px, (max-width: 760px) 216px, 246px"
-              />
-            ))}
+          <div className="mobile-app-phone" data-screen={screen.id}>
+            <div className="mobile-app-screen">
+              {screens.map(({ id, label }, index) => (
+                <Image
+                  key={id}
+                  src={`/previews/mobile/${app.image}${index === 0 ? "" : `-${id}`}.webp`}
+                  alt={i18n("Pantalla de {v0} en {v1}", {
+                    v0: i18n(label),
+                    v1: app.name,
+                  })}
+                  aria-hidden={active !== index}
+                  data-position={
+                    index === active
+                      ? "current"
+                      : index < active
+                        ? "before"
+                        : "after"
+                  }
+                  width={600}
+                  height={1301}
+                  sizes="(max-width: 760px) 216px, 270px"
+                />
+              ))}
+            </div>
           </div>
           <figcaption aria-live="polite">
             <strong>{i18n(screen.label)}</strong>

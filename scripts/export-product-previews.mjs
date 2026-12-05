@@ -31,14 +31,14 @@ for (const name of ["serif", "sans", "script"]) {
   ).toString("base64");
 }
 const samples = {};
-for (const kind of ["wedding", "general"]) {
+for (const [key, filename] of [
+  ["wedding", "wedding.jpg"],
+  ["general", "event.jpg"],
+  ["general-flyer-cinematic", "event-family.jpg"],
+]) {
   try {
-    samples[kind] = (
-      await readFile(
-        resolve(
-          `public/previews/photos/${kind === "general" ? "event" : "wedding"}.jpg`,
-        ),
-      )
+    samples[key] = (
+      await readFile(resolve("public/previews/photos", filename))
     ).toString("base64");
   } catch {
     /* Keep the export usable without marketing photographs. */
@@ -50,6 +50,7 @@ for (const name of ["floral-corner", "floral-stem"]) {
     `data:image/png;base64,${(await readFile(join(root, `public/templates/art/${name}.png`))).toString("base64")}`;
 }
 function renderPreview(t, canvas) {
+  const photo = samples[t.id] || samples[t.kind];
   const art = renderToStaticMarkup(
     createElement(Artwork, {
       style: canvas.artEditable ? undefined : canvas.art,
@@ -63,8 +64,8 @@ function renderPreview(t, canvas) {
       const centerX = e.x + e.width / 2,
         centerY = e.y + e.height / 2,
         rotate = `rotate(${e.rotation} ${centerX} ${centerY})`;
-      if (e.type === "image" && samples[t.kind])
-        return previewPhoto(e, samples[t.kind], `${t.id}-${e.id}`);
+      if (e.type === "image" && photo)
+        return previewPhoto(e, photo, `${t.id}-${e.id}`);
       if (e.type === "image")
         return `<g transform="${rotate}"><rect x="${e.x}" y="${e.y}" width="${e.width}" height="${e.height}" rx="14" fill="${t.accent}" opacity=".1"/>${renderToStaticMarkup(createElement(Icon, { name: "image" })).replace("<svg ", `<svg x="${centerX - 26}" y="${centerY - 42}" width="52" height="52" color="${t.accent}" `)}<text x="${centerX}" y="${centerY + 38}" font-size="20" text-anchor="middle" fill="${t.accent}">Tu fotografía</text></g>`;
       if (e.type === "icon")

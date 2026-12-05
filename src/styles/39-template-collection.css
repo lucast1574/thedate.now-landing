@@ -66,32 +66,79 @@
   font-size: 13px;
   opacity: 0.7;
 }
-.product-templates .template-stage {
+.template-stage {
+  --card-spread: 94%;
   display: grid;
-  grid-template-columns: 1fr 1.1fr 1fr;
-  align-items: center;
-  gap: 32px;
-  height: auto;
-  padding: 40px max(24px, 7%);
+  grid-template-columns: min(29%, 290px);
+  place-content: center;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(24px, 3.8vw, 48px);
+  background: var(--preview-paper);
 }
-.product-templates .showcase-invitation {
-  position: relative;
-  inset: auto;
-  top: auto;
-  left: auto;
-  width: 100%;
-  transform: none;
-  rotate: 0deg;
-  translate: 0 0;
-  box-shadow: none;
-  animation: none;
+.showcase-event .template-stage {
+  border-radius: 20px;
 }
-.product-templates .showcase-invitation > span {
-  position: static;
+.showcase-invitation {
+  grid-area: 1 / 1;
+  align-self: center;
+  background: #fff;
+  padding: 5px;
+  box-shadow: 0 16px 30px -12px #30272045;
+  transform: translateX(var(--card-x, 0)) rotate(var(--card-tilt, 0deg))
+    scale(var(--card-scale, 0.88));
+}
+.showcase-invitation[data-position="0"] {
+  --card-scale: 1;
+  z-index: 1;
+}
+.showcase-invitation[data-position="1"] {
+  --card-tilt: 7deg;
+  --card-x: var(--card-spread);
+}
+.showcase-invitation[data-position="2"] {
+  --card-tilt: -7deg;
+  --card-x: calc(-1 * var(--card-spread));
+}
+.showcase-invitation img {
   display: block;
-  padding: 14px 8px;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  height: auto;
+}
+.showcase-template-selector {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  margin-top: 16px;
+}
+.showcase-template-selector button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   font-size: 14px;
-  line-height: 1.4;
+  cursor: pointer;
+  text-underline-offset: 4px;
+}
+.showcase-template-selector button:hover,
+.showcase-template-selector button:focus-visible {
+  outline: none;
+  text-decoration: underline;
+}
+.showcase-template-selector button[aria-pressed="true"] {
+  background: var(--preview-paper);
+  color: var(--preview-ink);
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .showcase-invitation {
+    transition: transform 580ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 .hero-template-pair {
   display: grid;
@@ -146,21 +193,16 @@
   .template-catalog-page .topic-template-grid figcaption {
     font-size: 13px;
   }
-  .product-templates .template-stage {
-    gap: 12px;
-    padding: 24px 12px;
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
+  .template-stage {
+    --card-spread: 80%;
+    grid-template-columns: min(53%, 270px);
   }
-  .product-templates .invitation-1 {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    width: min(100%, 270px);
-    justify-self: center;
+  .showcase-template-selector {
+    gap: 4px;
   }
-  .product-templates .showcase-invitation > span {
-    font-size: 12px;
-    padding-inline: 2px;
+  .showcase-template-selector button {
+    padding-inline: 9px;
+    font-size: 13px;
   }
   .hero-template-pair {
     gap: 12px;

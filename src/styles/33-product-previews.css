@@ -57,52 +57,6 @@
 .template-theatre {
   margin: 32px 0 0;
 }
-.template-stage {
-  position: relative;
-  height: 520px;
-  background: var(--preview-paper);
-  overflow: hidden;
-  isolation: isolate;
-}
-.showcase-event .template-stage {
-  border-radius: 20px;
-}
-.showcase-invitation {
-  position: absolute;
-  width: 250px;
-  top: 50px;
-  box-shadow: 0 16px 28px #30272018;
-  animation: invitation-float 12s ease-in-out infinite;
-}
-.showcase-invitation img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.showcase-invitation > span {
-  display: block;
-  padding: 10px 12px;
-  background: #fff;
-  color: #302720;
-  font-size: 12px;
-}
-.invitation-0 {
-  left: calc(50% - 400px);
-  rotate: -10deg;
-  animation-delay: -2s;
-}
-.invitation-1 {
-  left: calc(50% - 135px);
-  width: 270px;
-  top: 28px;
-  z-index: 2;
-  animation-delay: -6s;
-}
-.invitation-2 {
-  left: calc(50% + 155px);
-  rotate: 10deg;
-  animation-delay: -9s;
-}
 .scene-envelope {
   position: absolute;
   width: 146px;
@@ -515,15 +469,6 @@
 .product-showcase [data-in-view] [data-animated] {
   animation-play-state: running;
 }
-@keyframes invitation-float {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -16px;
-  }
-}
 @keyframes envelope-arrival {
   0%,
   100% {
@@ -662,24 +607,6 @@
   .showcase-notes {
     grid-template-columns: 1fr;
     gap: 24px;
-  }
-  .template-stage {
-    height: 400px;
-  }
-  .showcase-invitation {
-    width: 160px;
-    top: 45px;
-  }
-  .invitation-0 {
-    left: calc(50% - 250px);
-  }
-  .invitation-1 {
-    left: calc(50% - 104px);
-    width: 208px;
-    top: 25px;
-  }
-  .invitation-2 {
-    left: calc(50% + 90px);
   }
   .scene-envelope {
     width: 116px;

@@ -76,7 +76,7 @@
   min-block-size: 50px;
   align-items: center;
   gap: 12px;
-  padding: 10px 4px;
+  padding: 10px 12px;
   border: 0;
   border-block-end: 1px solid var(--app-rule);
   background: transparent;
@@ -88,6 +88,7 @@
 }
 
 .mobile-app-selector button[aria-pressed="true"] {
+  background: var(--app-active);
   font-weight: 750;
 }
 
@@ -174,32 +175,38 @@
   gap: 28px;
   min-inline-size: 0;
   margin: 0;
-  padding-block-start: 8px;
+  padding-block: 14px 0;
 }
 
 .mobile-app-phone {
-  display: grid;
-  inline-size: clamp(198px, 19vw, 252px);
-  padding: 5px;
-  border: 1px solid var(--app-frame);
-  border-radius: clamp(26px, 3.2vw, 36px);
+  --phone-radius: clamp(26px, 3.2vw, 38px);
+  inline-size: clamp(198px, 21vw, 276px);
+  max-inline-size: 100%;
+  padding: 6px;
+  border-radius: var(--phone-radius);
   background: var(--app-frame);
-  box-shadow:
-    12px 17px 0 #30203f0d,
-    0 22px 40px #30203f1c;
-  transform: rotate(4deg);
+  box-shadow: 0 18px 35px color-mix(in srgb, var(--app-frame) 17%, transparent);
 }
 
-.mobile-app-phone img {
+.mobile-app-screen {
+  display: grid;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 600 / 1301;
+  border-radius: calc(var(--phone-radius) - 6px);
+  background: white;
+}
+
+.mobile-app-screen img {
   grid-area: 1 / 1;
   inline-size: 100%;
-  block-size: auto;
-  aspect-ratio: 600 / 1301;
-  border-radius: clamp(20px, 2.8vw, 30px);
+  block-size: 100%;
+  object-fit: contain;
   opacity: 0;
+  pointer-events: none;
 }
 
-.mobile-app-phone img[aria-hidden="false"] {
+.mobile-app-screen img[data-position="current"] {
   z-index: 1;
   opacity: 1;
 }
@@ -221,14 +228,36 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .mobile-app-phone img[aria-hidden="false"] {
-    animation: mobile-app-screen-in 220ms ease-out both;
+  .mobile-app-phone {
+    transform: rotate(var(--phone-angle, -4deg));
+    transition: transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-}
 
-@keyframes mobile-app-screen-in {
-  from {
-    opacity: 0.55;
+  .mobile-app-phone[data-screen="gifts"] {
+    --phone-angle: 2deg;
+  }
+
+  .mobile-app-phone[data-screen="messages"] {
+    --phone-angle: -2deg;
+  }
+
+  .mobile-app-phone[data-screen="account"] {
+    --phone-angle: 1deg;
+  }
+
+  .mobile-app-screen img {
+    transform: translateX(var(--screen-offset, 0));
+    transition:
+      opacity 300ms ease-out,
+      transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .mobile-app-screen img[data-position="before"] {
+    --screen-offset: -14%;
+  }
+
+  .mobile-app-screen img[data-position="after"] {
+    --screen-offset: 14%;
   }
 }
 
@@ -251,18 +280,33 @@
     font-size: clamp(3.15rem, 11.25vw, 4.5rem);
   }
 
+  .mobile-app-selector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .mobile-app-selector button {
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 8px;
+    min-block-size: 44px;
+    padding: 8px;
+  }
+
+  .mobile-app-selector button > .ui-icon:last-child {
+    display: none;
+  }
+
   .mobile-app-visual {
-    grid-row: 2;
+    grid-row: 3;
     gap: 24px;
-    margin-block: 8px 0;
   }
 
   .mobile-app-phone {
-    inline-size: clamp(166px, 50vw, 216px);
-    transform: rotate(3deg);
+    inline-size: clamp(176px, 53vw, 228px);
   }
 
   .mobile-app-links {
+    grid-row: 4;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

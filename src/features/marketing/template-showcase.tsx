@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { useTranslator } from "@/lib/i18n/react";
 import ResponsiveCopy from "./responsive-copy";
 import ShowcaseNotes from "./showcase-notes";
@@ -6,6 +9,7 @@ import Icon from "@/components/icon";
 import catalog from "./template-preview-data.json";
 export default function TemplateShowcase({ wedding }: { wedding: boolean }) {
   const i18n = useTranslator();
+  const [active, setActive] = useState(1);
 
   const kind = wedding ? "wedding" : "general",
     templates = catalog.templates.filter((t) => t.kind === kind);
@@ -59,23 +63,40 @@ export default function TemplateShowcase({ wedding }: { wedding: boolean }) {
       </header>
       <figure className="template-theatre">
         <div className="template-stage" aria-hidden="true">
-          {selected.map((t, n) => (
+          {selected.map((template, index) => (
             <div
-              className={`showcase-invitation invitation-${n}`}
-              key={t.id}
-              data-animated
+              className="showcase-invitation"
+              key={template.id}
+              data-position={
+                (index - active + selected.length) % selected.length
+              }
             >
               <Image
                 unoptimized
-                src={t.image}
+                src={template.image}
                 alt=""
-                width={t.width}
-                height={t.height}
+                width={template.width}
+                height={template.height}
                 loading="lazy"
                 decoding="async"
               />
-              <span>{t.name}</span>
             </div>
+          ))}
+        </div>
+        <div
+          className="showcase-template-selector"
+          role="group"
+          aria-label={i18n("Plantillas")}
+        >
+          {selected.map((template, index) => (
+            <button
+              key={template.id}
+              type="button"
+              aria-pressed={active === index}
+              onClick={() => setActive(index)}
+            >
+              {i18n(template.name)}
+            </button>
           ))}
         </div>
         <figcaption>
