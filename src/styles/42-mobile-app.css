@@ -241,6 +241,12 @@
     animation: mobile-app-arrival 760ms cubic-bezier(0.2, 0.8, 0.25, 1);
   }
 
+  .mobile-app-phone[data-autoplay] {
+    animation:
+      mobile-app-arrival 760ms cubic-bezier(0.2, 0.8, 0.25, 1),
+      mobile-app-drift 3.8s ease-in-out 760ms infinite;
+  }
+
   .mobile-app-phone[data-screen="gifts"] {
     --phone-x: 10px;
     --phone-y: -9px;
@@ -283,6 +289,16 @@
   to {
     translate: 0 0;
     rotate: 0deg;
+  }
+}
+
+@keyframes mobile-app-drift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
   }
 }
 

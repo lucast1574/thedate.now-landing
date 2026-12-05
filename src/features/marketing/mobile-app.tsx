@@ -51,27 +51,57 @@ const screens = [
   },
 ] as const;
 
+const screenInterval = 3_200;
+const visibleThreshold = 0.25;
+
 export default function MobileApp({ wedding = false }: { wedding?: boolean }) {
   const i18n = useTranslator();
   const app = apps[wedding ? "wedding" : "event"];
   const [active, setActive] = useState(0);
+  const [manual, setManual] = useState(false);
   const phoneRef = useRef<HTMLDivElement>(null);
   const screen = screens[active];
 
   useEffect(() => {
     const phone = phoneRef.current;
-    if (!phone || !("IntersectionObserver" in window)) return;
+    const preview = phone?.parentElement;
+    if (!phone || !preview || manual || !("IntersectionObserver" in window))
+      return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = false;
+    let interval: number | undefined;
+
+    const syncPlayback = () => {
+      window.clearInterval(interval);
+      const playing = inView && !document.hidden && !reducedMotion.matches;
+      phone.toggleAttribute("data-autoplay", playing);
+      if (playing) {
+        interval = window.setInterval(() => {
+          setActive((current) => (current + 1) % screens.length);
+        }, screenInterval);
+      }
+    };
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
-        phone.setAttribute("data-in-view", "");
-        observer.disconnect();
+        inView = entry.intersectionRatio >= visibleThreshold;
+        if (inView) phone.setAttribute("data-in-view", "");
+        syncPlayback();
       },
-      { threshold: 0.25 },
+      { threshold: visibleThreshold },
     );
-    observer.observe(phone);
-    return () => observer.disconnect();
-  }, []);
+    observer.observe(preview);
+    reducedMotion.addEventListener("change", syncPlayback);
+    document.addEventListener("visibilitychange", syncPlayback);
+    return () => {
+      observer.disconnect();
+      reducedMotion.removeEventListener("change", syncPlayback);
+      document.removeEventListener("visibilitychange", syncPlayback);
+      window.clearInterval(interval);
+      phone.removeAttribute("data-autoplay");
+    };
+  }, [manual]);
 
   return (
     <section id="app" className="mobile-app" aria-labelledby="mobile-app-title">
@@ -98,6 +128,7 @@ export default function MobileApp({ wedding = false }: { wedding?: boolean }) {
             className="mobile-app-selector"
             role="group"
             aria-label={i18n("Explora la app móvil")}
+            onFocus={() => setManual(true)}
           >
             {screens.map(({ id, label, icon }, index) => (
               <button
@@ -105,7 +136,10 @@ export default function MobileApp({ wedding = false }: { wedding?: boolean }) {
                 type="button"
                 aria-pressed={active === index}
                 aria-controls="mobile-app-preview"
-                onClick={() => setActive(index)}
+                onClick={() => {
+                  setManual(true);
+                  setActive(index);
+                }}
               >
                 <Icon name={icon} />
                 <span>{i18n(label)}</span>
@@ -166,7 +200,7 @@ export default function MobileApp({ wedding = false }: { wedding?: boolean }) {
               ))}
             </div>
           </div>
-          <figcaption aria-live="polite">
+          <figcaption aria-live={manual ? "polite" : "off"}>
             <strong>{i18n(screen.label)}</strong>
             <p className="mobile-app-description">{i18n(screen.description)}</p>
           </figcaption>
