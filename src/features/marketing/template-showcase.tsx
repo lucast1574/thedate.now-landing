@@ -14,8 +14,16 @@ export default function TemplateShowcase({ wedding }: { wedding: boolean }) {
   const kind = wedding ? "wedding" : "general",
     templates = catalog.templates.filter((t) => t.kind === kind);
   const choices = wedding
-    ? ["wedding-flyer-floral", "wedding-flyer-cinematic", "wedding-flyer-night"]
-    : ["general-flyer-party", "general-flyer-cinematic", "general-flyer-gala"];
+    ? [
+        "wedding-flyer-polaroid",
+        "wedding-flyer-cinematic",
+        "wedding-flyer-landscape",
+      ]
+    : [
+        "general-flyer-polaroid",
+        "general-flyer-cinematic",
+        "general-flyer-landscape",
+      ];
   const selected = choices.map(
     (id, n) => templates.find((t) => t.id === id) || templates[n],
   );

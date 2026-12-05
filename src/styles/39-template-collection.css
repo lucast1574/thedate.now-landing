@@ -137,7 +137,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .showcase-invitation {
-    transition: transform 580ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 .hero-template-pair {

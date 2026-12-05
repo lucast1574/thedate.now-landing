@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Icon from "@/components/icon";
 import { useTranslator } from "@/lib/i18n/react";
@@ -55,7 +55,23 @@ export default function MobileApp({ wedding = false }: { wedding?: boolean }) {
   const i18n = useTranslator();
   const app = apps[wedding ? "wedding" : "event"];
   const [active, setActive] = useState(0);
+  const phoneRef = useRef<HTMLDivElement>(null);
   const screen = screens[active];
+
+  useEffect(() => {
+    const phone = phoneRef.current;
+    if (!phone || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        phone.setAttribute("data-in-view", "");
+        observer.disconnect();
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(phone);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section id="app" className="mobile-app" aria-labelledby="mobile-app-title">
@@ -121,11 +137,16 @@ export default function MobileApp({ wedding = false }: { wedding?: boolean }) {
         </div>
 
         <figure className="mobile-app-visual" id="mobile-app-preview">
-          <div className="mobile-app-phone" data-screen={screen.id}>
+          <div
+            className="mobile-app-phone"
+            data-screen={screen.id}
+            ref={phoneRef}
+          >
             <div className="mobile-app-screen">
               {screens.map(({ id, label }, index) => (
                 <Image
                   key={id}
+                  unoptimized
                   src={`/previews/mobile/${app.image}${index === 0 ? "" : `-${id}`}.webp`}
                   alt={i18n("Pantalla de {v0} en {v1}", {
                     v0: i18n(label),
@@ -141,7 +162,6 @@ export default function MobileApp({ wedding = false }: { wedding?: boolean }) {
                   }
                   width={600}
                   height={1301}
-                  sizes="(max-width: 760px) 216px, 270px"
                 />
               ))}
             </div>

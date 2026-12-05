@@ -431,8 +431,8 @@
       "description": "Un retrato amplio con el margen de una fotografía de álbum",
       "accent": "#85633e",
       "background": "#fff7e9",
-      "image": "/previews/templates/wedding-flyer-polaroid.svg?v=727c456981a8",
-      "interior": "/previews/templates/wedding-flyer-polaroid-interior.svg?v=52e74ec5e34c",
+      "image": "/previews/templates/wedding-flyer-polaroid.svg?v=a3eb5478e9de",
+      "interior": "/previews/templates/wedding-flyer-polaroid-interior.svg?v=b038f2f2b2af",
       "interiorHeight": 1288,
       "width": 720,
       "height": 1280
@@ -461,8 +461,8 @@
       "description": "Una foto a pantalla completa y vuestros nombres en primer plano",
       "accent": "#ead8b5",
       "background": "#20252f",
-      "image": "/previews/templates/wedding-flyer-cinematic.svg?v=efe2c703b610",
-      "interior": "/previews/templates/wedding-flyer-cinematic-interior.svg?v=d6d3eb93255d",
+      "image": "/previews/templates/wedding-flyer-cinematic.svg?v=ea3104a92b88",
+      "interior": "/previews/templates/wedding-flyer-cinematic-interior.svg?v=69aa9396b1ca",
       "interiorHeight": 1288,
       "width": 720,
       "height": 1280
@@ -611,8 +611,8 @@
       "description": "Un retrato amplio con el margen de una fotografía de álbum",
       "accent": "#8055a6",
       "background": "#f6efff",
-      "image": "/previews/templates/general-flyer-polaroid.svg?v=2f9212bc5426",
-      "interior": "/previews/templates/general-flyer-polaroid-interior.svg?v=f8f25955e82d",
+      "image": "/previews/templates/general-flyer-polaroid.svg?v=5b29d3b8ecf4",
+      "interior": "/previews/templates/general-flyer-polaroid-interior.svg?v=dd2742718f7a",
       "interiorHeight": 1288,
       "width": 720,
       "height": 1280
@@ -626,8 +626,8 @@
       "description": "Tu celebración sobre una foto que ocupa casi toda la portada",
       "accent": "#356c48",
       "background": "#f0f7e8",
-      "image": "/previews/templates/general-flyer-landscape.svg?v=9193d703673b",
-      "interior": "/previews/templates/general-flyer-landscape-interior.svg?v=263fc323c003",
+      "image": "/previews/templates/general-flyer-landscape.svg?v=fe180d733610",
+      "interior": "/previews/templates/general-flyer-landscape-interior.svg?v=93a9bbdd03e5",
       "interiorHeight": 1288,
       "width": 720,
       "height": 1280

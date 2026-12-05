@@ -66,7 +66,7 @@ test("both mobile tours show a localized Messages option with a product screensh
         React.createElement(MobileApp, { wedding }),
       );
       assert.ok(markup.includes(`<span>${label}</span>`));
-      assert.ok(markup.includes(encodeURIComponent(asset)));
+      assert.ok(markup.includes(`src="${asset}"`));
       assert.ok(readFileSync(`public${asset}`).length > 0);
     }
   }

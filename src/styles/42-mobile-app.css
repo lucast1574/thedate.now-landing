@@ -94,7 +94,10 @@
 
 .mobile-app-selector button:is(:hover, :focus-visible) {
   outline: none;
-  background: var(--app-active);
+}
+
+.mobile-app-selector button[aria-pressed="false"]:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--app-active) 45%, transparent);
 }
 
 .mobile-app-selector button:focus-visible span {
@@ -229,35 +232,57 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .mobile-app-phone {
-    transform: rotate(var(--phone-angle, -4deg));
-    transition: transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transform: translate(var(--phone-x, -9px), var(--phone-y, 0))
+      rotate(var(--phone-angle, -6deg));
+    transition: transform 360ms cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+
+  .mobile-app-phone[data-in-view] {
+    animation: mobile-app-arrival 760ms cubic-bezier(0.2, 0.8, 0.25, 1);
   }
 
   .mobile-app-phone[data-screen="gifts"] {
-    --phone-angle: 2deg;
+    --phone-x: 10px;
+    --phone-y: -9px;
+    --phone-angle: 5deg;
   }
 
   .mobile-app-phone[data-screen="messages"] {
-    --phone-angle: -2deg;
+    --phone-x: -6px;
+    --phone-y: -13px;
+    --phone-angle: -3deg;
   }
 
   .mobile-app-phone[data-screen="account"] {
-    --phone-angle: 1deg;
+    --phone-x: 8px;
+    --phone-y: 3px;
+    --phone-angle: 3deg;
   }
 
   .mobile-app-screen img {
     transform: translateX(var(--screen-offset, 0));
     transition:
-      opacity 300ms ease-out,
-      transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      opacity 150ms ease-out,
+      transform 220ms cubic-bezier(0.2, 0.8, 0.25, 1);
   }
 
   .mobile-app-screen img[data-position="before"] {
-    --screen-offset: -14%;
+    --screen-offset: -16%;
   }
 
   .mobile-app-screen img[data-position="after"] {
-    --screen-offset: 14%;
+    --screen-offset: 16%;
+  }
+}
+
+@keyframes mobile-app-arrival {
+  from {
+    translate: 0 28px;
+    rotate: 8deg;
+  }
+  to {
+    translate: 0 0;
+    rotate: 0deg;
   }
 }
 

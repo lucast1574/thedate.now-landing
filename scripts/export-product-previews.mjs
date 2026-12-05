@@ -34,7 +34,11 @@ const samples = {};
 for (const [key, filename] of [
   ["wedding", "wedding.jpg"],
   ["general", "event.jpg"],
+  ["wedding-flyer-cinematic", "wedding-dance.jpg"],
+  ["wedding-flyer-polaroid", "wedding-walk.jpg"],
   ["general-flyer-cinematic", "event-family.jpg"],
+  ["general-flyer-polaroid", "event-cake.jpg"],
+  ["general-flyer-landscape", "event-bunting.jpg"],
 ]) {
   try {
     samples[key] = (
