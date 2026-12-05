@@ -1,3 +1,4 @@
+import StudioEntry from "../studio-entry";
 import { useTranslator } from "@/lib/i18n/react";
 import LegalLinks from "../legal-links";
 import Icon from "@/components/icon";
@@ -9,9 +10,9 @@ export default function WeddingFooter() {
     <footer className="footer shell">
       <Brand wedding />
       <span>{i18n("Hecho para los momentos que se quedan.")}</span>
-      <a href="https://studio.save.thedate.now">
+      <StudioEntry openWorkspace product="wedding">
         {i18n("Abrir estudio")} <Icon name="external" />
-      </a>
+      </StudioEntry>
       <LegalLinks />
     </footer>
   );

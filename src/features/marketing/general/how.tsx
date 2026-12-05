@@ -1,3 +1,4 @@
+import StudioEntry from "../studio-entry";
 import { useTranslator } from "@/lib/i18n/react";
 import Icon from "@/components/icon";
 export default function GeneralHow() {
@@ -44,9 +45,9 @@ export default function GeneralHow() {
         </div>
         <div className="party-final">
           <span>{i18n("¿Ya tienes una fecha?")}</span>
-          <a className="party-button" href="https://crea.thedate.now">
+          <StudioEntry className="party-button" product="general">
             {i18n("Hagamos que pase")} <Icon name="external" />
-          </a>
+          </StudioEntry>
         </div>
       </div>
     </section>

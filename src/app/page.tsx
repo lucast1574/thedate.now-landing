@@ -1,3 +1,4 @@
+import { StudioReferral } from "@/features/marketing/studio-entry";
 import { getTranslator } from "@/lib/i18n/server";
 import { publicOrigin } from "@/features/marketing/public-origin";
 import { headers } from "next/headers";
@@ -22,6 +23,16 @@ export async function generateMetadata() {
     },
   };
 }
-export default async function Home() {
-  return (await weddingHost()) ? <WeddingLanding /> : <GeneralLanding />;
+export default async function Home({
+  searchParams,
+}: {
+  searchParams?: Promise<{ ref?: string | string[] }>;
+} = {}) {
+  const { ref } = (await searchParams) ?? {};
+  const code = typeof ref === "string" && /^[a-f0-9]{24}$/.test(ref) ? ref : "";
+  return (
+    <StudioReferral code={code}>
+      {(await weddingHost()) ? <WeddingLanding /> : <GeneralLanding />}
+    </StudioReferral>
+  );
 }

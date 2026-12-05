@@ -1,4 +1,5 @@
 "use client";
+import StudioEntry from "./studio-entry";
 import { useTranslator } from "@/lib/i18n/react";
 
 import { useEffect, useRef, useState } from "react";
@@ -111,15 +112,9 @@ export default function TemplateCatalogGallery({
               alt={i18n("Secciones interiores de {v0}", { v0: detail.name })}
             />
           </div>
-          <a
-            href={
-              wedding
-                ? "https://studio.save.thedate.now/"
-                : "https://crea.thedate.now/"
-            }
-          >
+          <StudioEntry product={wedding ? "wedding" : "general"}>
             {i18n("Personalizar en el estudio")}
-          </a>
+          </StudioEntry>
         </section>
       )}
       <div className="topic-template-grid">

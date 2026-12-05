@@ -1,3 +1,4 @@
+import StudioEntry from "../studio-entry";
 import { useTranslator } from "@/lib/i18n/react";
 import Icon from "@/components/icon";
 import Brand from "@/components/brand";
@@ -16,9 +17,13 @@ export default function GeneralHeader() {
         <a className="mobile-app-nav" href="#app">
           {i18n("La app")}
         </a>
-        <a className="party-nav-action" href="https://crea.thedate.now">
+        <StudioEntry
+          openWorkspace
+          className="party-nav-action"
+          product="general"
+        >
           {i18n("Mi espacio")} <Icon name="external" />
-        </a>
+        </StudioEntry>
       </nav>
     </header>
   );

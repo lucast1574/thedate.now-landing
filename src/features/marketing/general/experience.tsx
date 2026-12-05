@@ -1,3 +1,4 @@
+import StudioEntry from "../studio-entry";
 import { useTranslator } from "@/lib/i18n/react";
 import Icon from "@/components/icon";
 export default function GeneralExperience() {
@@ -16,9 +17,9 @@ export default function GeneralExperience() {
             "La fecha, la ubicación y los detalles viven en tu invitación. Tus invitados encuentran el plan y tú puedes seguir las confirmaciones en un solo lugar.",
           )}
         </p>
-        <a className="party-link" href="https://crea.thedate.now">
+        <StudioEntry className="party-link" product="general">
           {i18n("Abrir mi espacio")} <Icon name="external" />
-        </a>
+        </StudioEntry>
       </div>
       <div className="festival-tools">
         <article>

@@ -1,3 +1,4 @@
+import StudioEntry from "../studio-entry";
 import { useTranslator } from "@/lib/i18n/react";
 import Icon from "@/components/icon";
 import Brand from "@/components/brand";
@@ -15,9 +16,9 @@ export default function WeddingHeader() {
         <a className="mobile-app-nav" href="#app">
           {i18n("La app")}
         </a>
-        <a className="nav-action" href="https://studio.save.thedate.now">
+        <StudioEntry openWorkspace className="nav-action" product="wedding">
           {i18n("Estudio")} <Icon name="external" />
-        </a>
+        </StudioEntry>
       </nav>
     </header>
   );

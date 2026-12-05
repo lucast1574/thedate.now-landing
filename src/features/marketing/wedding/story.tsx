@@ -1,3 +1,4 @@
+import StudioEntry from "../studio-entry";
 import { useTranslator } from "@/lib/i18n/react";
 import { type Translator, localized } from "@/lib/i18n/translator";
 import Icon from "@/components/icon";
@@ -71,9 +72,9 @@ export default function WeddingStory() {
           <p>
             {i18n("La suya ya tiene una historia. Ahora denle una invitación.")}
           </p>
-          <a className="button" href="https://studio.save.thedate.now">
+          <StudioEntry className="button" product="wedding">
             {i18n("Entrar al estudio de bodas")} <Icon name="external" />
-          </a>
+          </StudioEntry>
         </section>
       </div>
     </>

@@ -1,3 +1,4 @@
+import StudioEntry from "./studio-entry";
 import { useTranslator } from "@/lib/i18n/react";
 import TemplateShowcase from "./template-showcase";
 import ResponsiveCopy from "./responsive-copy";
@@ -14,10 +15,7 @@ export default function ProductShowcase({
 }) {
   const i18n = useTranslator();
 
-  const base = wedding ? "shell" : "party-shell",
-    studio = wedding
-      ? "https://studio.save.thedate.now"
-      : "https://crea.thedate.now";
+  const base = wedding ? "shell" : "party-shell";
   return (
     <div
       className={`product-showcase ${wedding ? "showcase-wedding" : "showcase-event"}`}
@@ -75,12 +73,12 @@ export default function ProductShowcase({
                 )}
               </li>
             </ul>
-            <a href={studio}>
+            <StudioEntry product={wedding ? "wedding" : "general"}>
               {wedding
                 ? i18n("Probarlo en el estudio")
                 : i18n("Probarlo en mi espacio")}
               <Icon name="external" />
-            </a>
+            </StudioEntry>
           </div>
           <EditorPreviewArt wedding={wedding} />
         </section>

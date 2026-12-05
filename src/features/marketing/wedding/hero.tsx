@@ -1,3 +1,4 @@
+import StudioEntry from "../studio-entry";
 import { useTranslator } from "@/lib/i18n/react";
 import Icon from "@/components/icon";
 import { WeddingMark } from "@/components/brand";
@@ -18,9 +19,9 @@ export default function WeddingHero() {
             "Antes del gran día, llega ese primer «sí, ahí estaremos». Creen una invitación con sus fotos, los detalles de la boda y un lugar para cada invitado.",
           )}
         </p>
-        <a className="button" href="https://studio.save.thedate.now">
+        <StudioEntry className="button" product="wedding">
           {i18n("Diseñar nuestra invitación")} <Icon name="external" />
-        </a>
+        </StudioEntry>
         <a className="vow-secondary" href="#como-funciona">
           {i18n("Conocer la experiencia")} <Icon name="down" />
         </a>

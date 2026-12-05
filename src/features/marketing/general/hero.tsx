@@ -1,3 +1,4 @@
+import StudioEntry from "../studio-entry";
 import { useTranslator } from "@/lib/i18n/react";
 import Icon from "@/components/icon";
 export default function GeneralHero() {
@@ -18,9 +19,9 @@ export default function GeneralHero() {
           )}
         </p>
         <div className="festival-actions">
-          <a className="party-button" href="https://crea.thedate.now">
+          <StudioEntry className="party-button" product="general">
             {i18n("Crear mi invitación")} <Icon name="external" />
-          </a>
+          </StudioEntry>
           <a href="#ideas">
             {i18n("Encontrar mi ocasión")} <Icon name="down" />
           </a>
